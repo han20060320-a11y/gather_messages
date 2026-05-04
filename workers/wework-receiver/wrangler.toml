@@ -1,0 +1,20 @@
+name = "wework-receiver"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+
+# KV 命名空间，用于存储接收到的消息
+# 部署前需先创建: wrangler kv:namespace create "WEWORK_MESSAGES"
+# 然后把输出的 id 填到这里
+[[kv_namespaces]]
+binding = "WEWORK_MESSAGES"
+id = ""
+
+# 非敏感配置
+[vars]
+WEWORK_CORP_ID = ""
+# 忽略前缀：以此开头的内容会被标记为 [ignore]
+WEWORK_IGNORE_PREFIX = "#ignore"
+
+# 部署后可在 Cloudflare Dashboard 或通过 wrangler secret put 设置:
+# - WEWORK_TOKEN (企业微信回调 Token)
+# - WEWORK_ENCODING_AES_KEY (企业微信消息加密密钥, 43字符)
